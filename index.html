@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Formulario Migración - 39 Campos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 16px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    h1 {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 700px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1000px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      margin-bottom: 6px;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+    input, select, textarea {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    textarea { resize: vertical; }
+    .actions {
+      margin-top: 20px;
+      text-align: center;
+    }
+    button {
+      background: #0077cc;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover { background: #005fa3; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Formulario de Migración</h1>
+    <form>
+      <div class="grid">
+        <!-- Datos Personales -->
+        <div class="field"><label>Nombres</label><input type="text" name="nombres"></div>
+        <div class="field"><label>Apellidos</label><input type="text" name="apellidos"></div>
+        <div class="field"><label>Tipo de Documento</label>
+          <select name="tipoDocumento"><option value="">Seleccione...</option><option>Cédula</option><option>Pasaporte</option><option>Otro</option></select>
+        </div>
+        <div class="field"><label>Número de Documento</label><input type="text" name="numeroDocumento"></div>
+        <div class="field"><label>Fecha de Nacimiento</label><input type="date" name="fechaNacimiento"></div>
+        <div class="field"><label>Edad</label><input type="number" name="edad" min="0"></div>
+        <div class="field"><label>Sexo</label>
+          <select name="sexo"><option value="">Seleccione...</option><option>Masculino</option><option>Femenino</option><option>Otro</option></select>
+        </div>
+        <div class="field"><label>Estado Civil</label>
+          <select name="estadoCivil"><option value="">Seleccione...</option><option>Soltero</option><option>Casado</option><option>Unión Libre</option><option>Divorciado</option></select>
+        </div>
+        <div class="field"><label>Nacionalidad</label><input type="text" name="nacionalidad"></div>
+
+        <!-- Contacto -->
+        <div class="field"><label>Teléfono</label><input type="text" name="telefono"></div>
+        <div class="field"><label>Correo Electrónico</label><input type="email" name="email"></div>
+        <div class="field"><label>Dirección</label><textarea name="direccion" rows="2"></textarea></div>
+
+        <!-- Viaje -->
+        <div class="field"><label>País de Origen</label><input type="text" name="paisOrigen"></div>
+        <div class="field"><label>Ciudad de Origen</label><input type="text" name="ciudadOrigen"></div>
+        <div class="field"><label>País de Destino</label><input type="text" name="paisDestino"></div>
+        <div class="field"><label>Ciudad de Destino</label><input type="text" name="ciudadDestino"></div>
+        <div class="field"><label>Motivo del Viaje</label>
+          <select name="motivoViaje"><option value="">Seleccione...</option><option>Turismo</option><option>Trabajo</option><option>Estudio</option><option>Residencia</option><option>Otro</option></select>
+        </div>
+        <div class="field"><label>Fecha de Entrada</label><input type="date" name="fechaEntrada"></div>
+        <div class="field"><label>Fecha de Salida</label><input type="date" name="fechaSalida"></div>
+        <div class="field"><label>Duración Estimada (días)</label><input type="number" name="duracion"></div>
+        <div class="field"><label>Tipo de Visa</label>
+          <select name="tipoVisa"><option value="">Seleccione...</option><option>Turista</option><option>Trabajo</option><option>Estudiante</option><option>Permanente</option></select>
+        </div>
+        <div class="field"><label>Número de Visa</label><input type="text" name="numeroVisa"></div>
+        <div class="field"><label>Fecha de Expedición Visa</label><input type="date" name="fechaVisa"></div>
+
+        <!-- Información Laboral -->
+        <div class="field"><label>Ocupación</label><input type="text" name="ocupacion"></div>
+        <div class="field"><label>Empresa/Institución</label><input type="text" name="empresa"></div>
+        <div class="field"><label>País de Empleo</label><input type="text" name="paisEmpleo"></div>
+
+        <!-- Información Familiar -->
+        <div class="field"><label>Nombre del Padre</label><input type="text" name="padre"></div>
+        <div class="field"><label>Nombre de la Madre</label><input type="text" name="madre"></div>
+        <div class="field"><label>Nombre del Cónyuge</label><input type="text" name="conyuge"></div>
+        <div class="field"><label>Número de Hijos</label><input type="number" name="hijos"></div>
+
+        <!-- Contacto de Emergencia -->
+        <div class="field"><label>Contacto de Emergencia</label><input type="text" name="contactoEmergencia"></div>
+        <div class="field"><label>Teléfono de Emergencia</label><input type="text" name="telefonoEmergencia"></div>
+        <div class="field"><label>Parentesco</label><input type="text" name="parentescoEmergencia"></div>
+
+        <!-- Otros -->
+        <div class="field"><label>Idioma Principal</label><input type="text" name="idioma"></div>
+        <div class="field"><label>Nivel Educativo</label>
+          <select name="educacion"><option value="">Seleccione...</option><option>Primaria</option><option>Bachillerato</option><option>Técnico</option><option>Universitario</option><option>Postgrado</option></select>
+        </div>
+        <div class="field"><label>Observaciones</label><textarea name="observaciones" rows="3"></textarea></div>
+      </div>
+
+      <div class="actions">
+        <button type="submit">Enviar Formulario</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
